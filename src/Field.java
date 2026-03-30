@@ -6,7 +6,7 @@ public class Field {
     static final char[][] playerField = new char[10][10];
     static String underline = "\u001B[4m";
     static String reset = "\u001B[0m";
-    protected static void fillField(){
+    protected void fillField(){
         int x; //создаем переменные под координаты корабля
         int y;
         int direction;
@@ -25,27 +25,62 @@ public class Field {
 
                 System.out.println("Введите направление: 1 - расположить корабль по горизонтали, 2 - по вертикали");
                 direction = scanner.nextInt();
-                if (direction == 1){
-                    for (int q = -1; q < shipType[i][1]+1; q++) {
-                        for (int l = -1; l <= 1; l++) {
-                            if (playerField[x+l][y+q] == 1){
-                                System.out.println("Неверное расположение корабля, попробуйте снова");
-                                break;
-                            }
-                        }
-                    }
-                    for (int k = 0; k < shipType[i][1]; k++){
-                        playerField[x][y + k] = 1;
-                    }
-                }
-                if (direction == 2){
-                    for (int k = 0; k < shipType[i][1]; k++){
-                        playerField[x + k][y] = 1;
-                    }
+
+                if (canPlaceShip(x, y, direction, shipType[i][1])){
+                    placeShip(x, y, direction, shipType[i][1], i);
+                } else {
+                    j--;
                 }
             showField();
             }
         }
+    }
+
+    private static boolean canPlaceShip(int x, int y, int direction, int length){ //проверка на возможность размещения корабля
+        if (direction == 1){ // если размещение по горизонтали
+            for (int q = -1; q < length+1; q++) {
+                for (int l = -1; l <= 1; l++) {
+                    if ((x+l) < 0 || (x+l) > 9 || (y+q) < 0 || (y+q) > 9){
+                        continue;
+                    }
+                    if (playerField[x+l][y+q] == 1 || y+length > 10){
+                        System.out.println("Нельзя разместить так корабль, введите еще раз");
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+        if (direction == 2){ // если размещение по вертикали
+            for (int q = -1; q <= 1; q++) {
+                for (int l = -1; l < length+1; l++) {
+                    if ((x+l) < 0 || (x+l) > 9 || (y+q) < 0 || (y+q) > 9){ // чтоб не проверял возможность размещения по несуществующим клеткам
+                        continue;
+                    }
+                    if (playerField[x+l][y+q] == 1 || x+length > 10){ // проверка на возможность размещения без выхода за границы карты
+                        System.out.println("Нельзя разместить так корабль, введите еще раз");
+                        return false;
+                    }
+
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private static void placeShip(int x, int y, int direction, int length, int i){
+        if (direction == 1){
+            for (int g = 0; g < length; g++){
+                playerField[x][y + g] = 1;
+            }
+        }
+        if (direction == 2){
+            for (int g = 0; g < length; g++){
+                playerField[x + g][y] = 1;
+            }
+        }
+
     }
 
     public static void showField(){ //отображение поля
