@@ -1,7 +1,7 @@
 class Main {
-  static Field field = new Field();
+  static Game game = new Game();
 
   public static void main() {
-    field.fillField();
+    game.startGame();
   }
 }
