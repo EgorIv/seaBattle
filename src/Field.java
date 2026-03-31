@@ -1,9 +1,12 @@
+import java.util.Objects;
 import java.util.Scanner;
 
 
 public class Field {
     Scanner scanner = new Scanner(System.in);
-    final String[][] field = new String[10][10];
+    final String[][] normalField = new String[10][10]; // поле стороны
+    final String[][] shotsField = new String[10][10]; //поле противника, которое видит сторона (пустое, там отображаются выстрелы)
+
     String underline = "\u001B[4m";
     String reset = "\u001B[0m";
 
@@ -14,7 +17,7 @@ public class Field {
                     if ((x+l) < 0 || (x+l) > 9 || (y+q) < 0 || (y+q) > 9){
                         continue;
                     }
-                    if (field[x+l][y+q] == "■" || y+length > 10){
+                    if (normalField[x+l][y+q] == "■" || y+length > 10){
                         System.out.println("Нельзя разместить так корабль, введите еще раз");
                         return false;
                     }
@@ -28,7 +31,7 @@ public class Field {
                     if ((x + l) < 0 || (x + l) > 9 || (y + q) < 0 || (y + q) > 9) { // чтоб не проверял возможность размещения по несуществующим клеткам
                         continue;
                     }
-                    if (field[x + l][y + q] == "■" || x + length > 10) { // проверка на возможность размещения без выхода за границы карты
+                    if (normalField[x + l][y + q] == "■" || x + length > 10) { // проверка на возможность размещения без выхода за границы карты
                         System.out.println("Нельзя разместить так корабль, введите еще раз");
                         return false;
                     }
@@ -40,21 +43,21 @@ public class Field {
         return false;
     }
 
-    protected void placeShip(int x, int y, int direction, int length, int i){
+    protected void placeShip(int x, int y, int direction, int length, int i){ //размещение корабля
         if (direction == 1){
             for (int g = 0; g < length; g++){
-                field[x][y + g] = "■";
+                normalField[x][y + g] = "■";
             }
         }
         if (direction == 2){
             for (int g = 0; g < length; g++){
-                field[x + g][y] = "■";
+                normalField[x + g][y] = "■";
             }
         }
 
     }
 
-    protected void showField(){ //отображение поля
+    public void showField(String[][] field){ //отображение поля в консоли
         System.out.println(underline + "   a b c d e f g h j k ");
         for (int i = 0; i < field.length; i++) {
             if (i < 9){ // для красивого отображения, чтоб на 10 не сбивалась таблица из-за цифры
@@ -69,14 +72,14 @@ public class Field {
                     System.out.print(underline + field[i][j] + "|");
                 }
             }
-            System.out.println(reset + "");
+            System.out.println(reset);
         }
     }
 
-    public boolean hasShips (){
-        for (String[] row : field){
+    public boolean hasShips (){ //проверка на наличие корабля в данной клетке
+        for (String[] row : normalField){
             for (String value: row){
-                if (value == "■"){
+                if (Objects.equals(value, "■")){
                     return true;
                 }
             }

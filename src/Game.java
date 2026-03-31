@@ -3,16 +3,20 @@ public class Game {
     Bot bot = new Bot();
     Field playerField = new Field();
     Field botField = new Field();
-    boolean turn = true;
+    boolean turn = false;
     protected void startGame(){
         bot.placeShips(botField);
         player.placeShips(playerField);
 
         while (botField.hasShips() && playerField.hasShips()) {
             if (turn){
-                player.shot(botField.field);
+                if (!player.shot(botField.normalField, botField.shotsField, botField)){
+                    turn = false;
+                }
             } else {
-                bot.shot(playerField.field);
+                if (!bot.shot(playerField.normalField, playerField.shotsField, playerField)){
+                    turn = true;
+                }
             }
         }
     }

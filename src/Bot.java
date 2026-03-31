@@ -4,7 +4,6 @@ public class Bot extends Player {
     private Random random = new Random();
     @Override
     public void placeShips(Field field){
-
         int x; //создаем переменные под координаты корабля
         int y;
         int direction;
@@ -23,7 +22,28 @@ public class Bot extends Player {
                 }
             }
         }
-        field.showField();
+        field.showField(field.normalField);
+    }
 
+    @Override
+    public boolean shot (String[][] enemyField, String[][] shotField, Field field){
+        int x; //создаем переменные под координаты выстрела
+        int y;
+        x = random.nextInt(10);
+        y = random.nextInt(10);
+        if (enemyField[x][y] == null){
+            enemyField[x][y] = "o";
+            System.out.println("Ваше поле:");
+            field.showField(enemyField);
+            return false;
+        } else if (enemyField[x][y].equals("■")) {
+            enemyField[x][y] = "X";
+            System.out.println("Ваше поле:");
+            field.showField(enemyField);
+            return true;
+        } else {
+            System.out.println("Сюда уже был произведен выстрел");
+            return true;
+        }
     }
 }
