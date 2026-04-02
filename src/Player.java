@@ -55,15 +55,23 @@ public class Player {
         x = scanner.nextInt() - 1;
         System.out.println("Введите координаты по вертикали: ");
         y = scanner.nextInt() - 1;
+        if (x < 0 || y < 0 || x > 9 || y > 9){
+            System.out.println("Неправильно введены координаты");
+            return true;
+        }
         if (enemyField[x][y] == null){
             enemyField[x][y] = "o";
             shotField[x][y] = "o";
+
             System.out.println("Поле противника:");
             field.showField(shotField);
             return false;
-        } else if (enemyField[x][y].equals("■")) {
+        } else if ("■".equals(enemyField[x][y])) {
             enemyField[x][y] = "X";
             shotField[x][y] = "X";
+            if (!field.isShipAlive(enemyField, x, y)){
+                field.fillingAroundDestroyedShip(field, shotField, x, y);
+            }
             System.out.println("Поле противника:");
             field.showField(shotField);
             return true;

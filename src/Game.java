@@ -3,11 +3,11 @@ public class Game {
     Bot bot = new Bot();
     Field playerField = new Field();
     Field botField = new Field();
-    boolean turn = false;
+    boolean turn = true;
     protected void startGame(){
         bot.placeShips(botField);
         player.placeShips(playerField);
-
+        botField.showField(botField.normalField);
         while (botField.hasShips() && playerField.hasShips()) {
             if (turn){
                 if (!player.shot(botField.normalField, botField.shotsField, botField)){
@@ -18,6 +18,11 @@ public class Game {
                     turn = true;
                 }
             }
+        }
+        if (!botField.hasShips()) {
+            System.out.println("Игрок победил!");
+        } else {
+            System.out.println("Бот победил!");
         }
     }
 }
